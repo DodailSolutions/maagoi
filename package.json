@@ -1,0 +1,37 @@
+{
+  "name": "maagoi-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "^3.94.2",
+    "@payloadcms/db-sqlite": "^3.94.2",
+    "@payloadcms/next": "^3.94.2",
+    "@payloadcms/richtext-lexical": "^3.94.2",
+    "graphql": "^17.1.0",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "^1.87.0",
+    "motion": "^14.14.0",
+    "next": "16.5.0",
+    "next-mdx-remote": "^6.0.0",
+    "payload": "^3.94.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

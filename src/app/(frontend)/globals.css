@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Maagoi India Official Logo Palette: Royal Navy + Emerald Green + Crisp White/Slate */
+  --color-navy-950: #061538;
+  --color-navy-900: #0d2c6e;
+  --color-navy-800: #143b8c;
+  --color-navy-700: #1e4ca8;
+  --color-ivory-50: #ffffff;
+  --color-ivory-100: #f6f8fc;
+  --color-ivory-200: #ebf0f7;
+  --color-ivory-300: #d6e0ee;
+  --color-gold-400: #22c56e;
+  --color-gold-500: #008a3e;
+  --color-gold-600: #007032;
+  --color-terracotta-500: #008a3e;
+  --color-terracotta-600: #007032;
+  --color-ink-900: #0b1b38;
+  --color-ink-600: #42526e;
+  --color-ink-400: #6b7a94;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-ivory-100);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Mobile safe-area inset helpers */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Hide scrollbars cleanly for horizontal swipe carousels on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
