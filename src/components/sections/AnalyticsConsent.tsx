@@ -91,7 +91,7 @@ export function AnalyticsConsent({
       {consentState === "unset" && (
         <aside
           aria-label="Privacy and analytics consent"
-          className="fixed bottom-20 left-4 right-4 z-40 mx-auto max-w-xl rounded-md border border-ivory-300 bg-navy-950 p-4 text-ivory-100 shadow-2xl md:bottom-6 md:left-auto md:right-6"
+          className="fixed bottom-20 left-4 right-4 z-50 mx-auto max-w-xl rounded-md border border-ivory-300 bg-navy-950 p-4 text-ivory-100 shadow-2xl md:bottom-6 md:left-auto md:right-6"
         >
           <p className="text-xs leading-relaxed text-ivory-200/90">
             We use essential storage and, with your consent, privacy-friendly analytics to

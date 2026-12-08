@@ -5,6 +5,13 @@ import { PORTFOLIO_PROJECTS } from "@/data/portfolio";
 import { INDUSTRIES } from "@/data/industries";
 import { CORPORATE_FAQS } from "@/data/faq";
 import { getAllInsights } from "@/lib/mdx";
+import {
+  DEFAULT_HERO_CAROUSEL_SETTINGS,
+  DEFAULT_HERO_SLIDES,
+  DEFAULT_TRUST_MARQUEE_ITEMS,
+  DEFAULT_WORK_CAROUSEL_SETTINGS,
+  DEFAULT_WORK_HIGHLIGHTS,
+} from "@/data/homepage";
 
 export async function seedPayloadData(payload: Payload) {
   const summary: Record<string, number | string> = {};
@@ -166,6 +173,28 @@ export async function seedPayloadData(payload: Payload) {
   await payload.updateGlobal({
     slug: "homepage",
     data: {
+      heroSlides: DEFAULT_HERO_SLIDES.map((s) => ({
+        imagePath: s.src,
+        caption: s.caption,
+        alt: s.alt,
+      })),
+      heroCarouselSettings: DEFAULT_HERO_CAROUSEL_SETTINGS,
+      showTrustMarquee: true,
+      trustMarqueeItems: DEFAULT_TRUST_MARQUEE_ITEMS.map((item) => ({
+        name: item.name,
+        subtitle: item.subtitle || "",
+      })),
+      workCarouselSettings: {
+        ...DEFAULT_WORK_CAROUSEL_SETTINGS,
+        slidesPerViewDesktop: String(DEFAULT_WORK_CAROUSEL_SETTINGS.slidesPerViewDesktop),
+      },
+      workHighlights: DEFAULT_WORK_HIGHLIGHTS.map((w) => ({
+        title: w.title,
+        category: w.category || "",
+        imagePath: w.image,
+        alt: w.alt,
+        href: w.href,
+      })),
       testimonials: VERIFIED_TESTIMONIALS.map((t) => ({
         quote: t.quote,
         context: t.context,

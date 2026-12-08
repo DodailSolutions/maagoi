@@ -3,6 +3,7 @@ import { CheckCircle2, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { ServicePillar } from "@/data/services";
 import { buildServiceSchema } from "@/lib/schema";
@@ -58,23 +59,31 @@ export function ServicePageTemplate({
               { name: pillar.shortTitle, url: pillar.href },
             ]}
           />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
-            {eyebrow}
-          </p>
-          <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-            {heroTitle}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory-200/85 sm:text-lg">
-            {heroSubtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="#enquiry" variant="primary" size="lg" trackingLabel={`service_cta_${pillar.slug}`}>
-              Request a Proposal
-            </Button>
-            <Button href="/portfolio" variant="outline" size="lg">
-              View Our Work
-            </Button>
-          </div>
+          <MotionReveal immediate variant="up" delay={0.04}>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+              {eyebrow}
+            </p>
+          </MotionReveal>
+          <MotionReveal immediate variant="up" delay={0.1}>
+            <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
+              {heroTitle}
+            </h1>
+          </MotionReveal>
+          <MotionReveal immediate variant="up" delay={0.16}>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory-200/85 sm:text-lg">
+              {heroSubtitle}
+            </p>
+          </MotionReveal>
+          <MotionReveal immediate variant="up" delay={0.22}>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="#enquiry" variant="primary" size="lg" trackingLabel={`service_cta_${pillar.slug}`}>
+                Request a Proposal
+              </Button>
+              <Button href="/portfolio" variant="outline" size="lg">
+                View Our Work
+              </Button>
+            </div>
+          </MotionReveal>
         </Container>
       </section>
 
@@ -94,23 +103,22 @@ export function ServicePageTemplate({
               </p>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {pillar.deliverables.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-2.5 rounded-sm border border-ivory-300 bg-ivory-50 p-4"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-gold-600"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm font-medium text-navy-900">{item}</span>
-                  </div>
+                {pillar.deliverables.map((item, idx) => (
+                  <MotionReveal key={item} delay={idx * 0.04} variant="up">
+                    <div className="flex h-full items-start gap-2.5 rounded-2xl border border-ivory-300 bg-white p-4 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/40 hover:shadow-md">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-gold-600"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-medium text-navy-900">{item}</span>
+                    </div>
+                  </MotionReveal>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="rounded-sm bg-navy-900 p-8 text-ivory-50">
+            <MotionReveal variant="left" delay={0.1} className="lg:col-span-5">
+              <div className="rounded-2xl bg-navy-900 p-8 text-ivory-50 shadow-lg">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
                   Corporate Standards
                 </p>
@@ -132,7 +140,7 @@ export function ServicePageTemplate({
                   ))}
                 </ul>
               </div>
-            </div>
+            </MotionReveal>
           </div>
         </Container>
       </section>

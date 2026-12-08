@@ -11,6 +11,7 @@ import {
   type PortfolioProject,
 } from "@/data/portfolio";
 import { trackEvent } from "@/lib/analytics";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 
 interface PortfolioShowcaseProps {
   limit?: number;
@@ -52,10 +53,10 @@ export function PortfolioShowcase({
                   setActiveCategory(cat);
                   trackEvent("portfolio_filter", { category: cat });
                 }}
-                className={`min-h-[40px] shrink-0 rounded-sm px-4 py-2 text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
+                className={`min-h-[40px] shrink-0 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all sm:text-sm ${
                   active
-                    ? "bg-navy-900 text-gold-400"
-                    : "border border-ivory-300 bg-ivory-50 text-ink-600 hover:border-navy-900/30 hover:text-navy-900"
+                    ? "bg-navy-900 text-gold-400 shadow-xs"
+                    : "border border-ivory-300 bg-white text-ink-600 hover:border-navy-900/30 hover:text-navy-900"
                 }`}
               >
                 {cat}
@@ -67,11 +68,9 @@ export function PortfolioShowcase({
 
       {/* Mobile swipeable / desktop editorial grid */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {visibleProjects.map((project) => (
-          <article
-            key={project.id}
-            className="group flex flex-col overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50 transition-shadow hover:shadow-lg"
-          >
+        {visibleProjects.map((project, idx) => (
+          <MotionReveal key={project.id} delay={idx * 0.05} variant="up">
+            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ivory-300 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/40 hover:shadow-lg">
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy-900">
               <Image
                 src={project.image}
@@ -122,6 +121,7 @@ export function PortfolioShowcase({
               </div>
             </div>
           </article>
+          </MotionReveal>
         ))}
       </div>
     </div>

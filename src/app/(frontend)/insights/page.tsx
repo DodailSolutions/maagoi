@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { InnerPageHero } from "@/components/sections/InnerPageHero";
 import { Container } from "@/components/ui/Container";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { getCmsInsights } from "@/lib/payload";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -19,31 +20,24 @@ export default async function InsightsIndexPage() {
 
   return (
     <>
-      <section className="bg-navy-950 py-16 text-ivory-50 sm:py-24">
-        <Container>
-          <Breadcrumbs items={[{ name: "Insights", url: "/insights" }]} />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
-            Playbooks & Planning Guides
-          </p>
-          <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-            Corporate Event & MICE Insights
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory-200/85 sm:text-lg">
-            Field-tested frameworks for HR, Admin, Procurement, and Marketing leaders planning
-            annual days, MICE conferences, dealer meets, and corporate offsites in India.
-          </p>
-        </Container>
-      </section>
+      <InnerPageHero
+        breadcrumbs={[{ name: "Insights", url: "/insights" }]}
+        eyebrow="Playbooks & Planning Guides"
+        title="Corporate Event & MICE Insights"
+        description="Field-tested frameworks for HR, Admin, Procurement, and Marketing leaders planning annual days, MICE conferences, dealer meets, and corporate offsites in India."
+        backgroundImage="/images/event-conference-1.jpg"
+        backgroundAlt="Maagoi India corporate event insights and planning guides"
+      />
 
       <section className="bg-ivory-100 py-16 sm:py-24">
         <Container>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/insights/${article.slug}`}
-                className="group flex flex-col overflow-hidden rounded-sm border border-ivory-300 bg-ivory-50 transition-shadow hover:shadow-lg"
-              >
+            {articles.map((article, idx) => (
+              <MotionReveal key={article.slug} delay={idx * 0.06} variant="up">
+                <Link
+                  href={`/insights/${article.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ivory-300 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/40 hover:shadow-lg"
+                >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy-900">
                   <Image
                     src={article.frontmatter.coverImage || "/images/mice-event.jpg"}
@@ -79,6 +73,7 @@ export default async function InsightsIndexPage() {
                   </span>
                 </div>
               </Link>
+              </MotionReveal>
             ))}
           </div>
         </Container>

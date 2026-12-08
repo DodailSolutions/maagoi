@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
 import { CheckCircle2, AlertCircle, Send, ShieldCheck } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -171,6 +172,16 @@ export function EnquiryForm({
               >
                 Fast-Track on WhatsApp ↗
               </a>
+              {referenceId && (
+                <Link
+                  href={`/portal?ref=${encodeURIComponent(referenceId)}&email=${encodeURIComponent(
+                    form.email
+                  )}`}
+                  className="inline-flex min-h-[42px] items-center rounded-sm bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800"
+                >
+                  Open Client E-Office Portal ↗
+                </Link>
+              )}
               <button
                 type="button"
                 onClick={() => {

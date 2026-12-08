@@ -78,11 +78,13 @@ export default buildConfig({
   },
   db: isPostgres
     ? postgresAdapter({
+        push: process.env.PAYLOAD_DISABLE_PUSH !== "true",
         pool: {
           connectionString: dbUrl,
         },
       })
     : sqliteAdapter({
+        push: process.env.PAYLOAD_DISABLE_PUSH !== "true",
         client: {
           url: dbUrl,
           ...(process.env.DATABASE_AUTH_TOKEN

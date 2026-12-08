@@ -106,8 +106,8 @@ export default async function RootLayout({
   const webSiteSchema = buildWebSiteSchema();
 
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-ivory-100 text-ink-900">
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable} h-full antialiased`}>
+      <body suppressHydrationWarning className="flex min-h-full flex-col bg-ivory-100 text-ink-900">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}

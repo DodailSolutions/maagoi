@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { MapPin, CheckCircle2, Building2 } from "lucide-react";
+import { InnerPageHero } from "@/components/sections/InnerPageHero";
 import { Container } from "@/components/ui/Container";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { Button } from "@/components/ui/Button";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { COMPANY } from "@/data/company";
+import { getCmsHyderabadPage } from "@/lib/payload";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -21,44 +23,20 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const HYDERABAD_CORRIDORS = [
-  {
-    zone: "HITEC City & Madhapur",
-    focus: "IT/ITES annual days, product launches, townhalls, and HICC/HITEX conventions.",
-  },
-  {
-    zone: "Gachibowli & Financial District",
-    focus: "GCC leadership summits, BFSI award galas, and 5-star business hotel conferences.",
-  },
-  {
-    zone: "Genome Valley & Pharma Hubs",
-    focus: "Life-sciences symposia, medical conferences, and audit-compliant sales meets.",
-  },
-  {
-    zone: "Shamirpet & Outer Resort Belt",
-    focus: "Corporate day outings, structured team building, and residential leadership retreats.",
-  },
-];
+export default async function HyderabadPage() {
+  const cms = await getCmsHyderabadPage();
 
-export default function HyderabadPage() {
   return (
     <>
-      <section className="bg-navy-950 py-16 text-ivory-50 sm:py-24">
-        <Container>
-          <Breadcrumbs items={[{ name: "Hyderabad", url: "/hyderabad" }]} />
-          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-            Corporate Head Office • Telangana & Andhra Pradesh
-          </p>
-          <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
-            Corporate Event & MICE Organisers in Hyderabad
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory-200/85 sm:text-lg">
-            Operating from our Attapur corporate office since 2012, Maagoi India provides
-            rapid on-ground production, venue coordination, and delegate logistics across
-            Hyderabad, Telangana, and Andhra Pradesh.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+      <InnerPageHero
+        breadcrumbs={[{ name: "Hyderabad", url: "/hyderabad" }]}
+        eyebrow={cms.heroEyebrow}
+        title={cms.heroTitle}
+        description={cms.heroSubtitle}
+        backgroundImage="/images/maagoi-hq.jpg"
+        backgroundAlt="Maagoi India Hyderabad corporate headquarters and MICE operations"
+        actions={
+          <>
             <Button href="#hyd-enquiry" variant="primary" size="lg">
               Plan a Hyderabad Event
             </Button>
@@ -70,50 +48,69 @@ export default function HyderabadPage() {
             >
               Call {COMPANY.contact.primaryPhone}
             </Button>
+          </>
+        }
+        aside={
+          <div className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-md">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+              Key Venue Network
+            </p>
+            <ul className="mt-3 space-y-2.5">
+              {cms.keyVenues.map((v) => (
+                <li
+                  key={v.venueName}
+                  className="flex items-center justify-between gap-3 rounded-xl bg-navy-900/70 px-3.5 py-2.5 text-xs"
+                >
+                  <span className="font-semibold text-white">{v.venueName}</span>
+                  {v.capacity && <span className="text-gold-400">{v.capacity}</span>}
+                </li>
+              ))}
+            </ul>
           </div>
-        </Container>
-      </section>
+        }
+      />
 
       <section className="bg-ivory-100 py-16 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-                Local Infrastructure Mastery
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold text-navy-900 sm:text-3xl">
-                Serving Hyderabad&apos;s Enterprise & Convention Corridors
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-ink-600">
-                Whether coordinating multi-track conferences near HICC and HITEX, executive
-                dinners in Jubilee Hills and Banjara Hills, or corporate offsites around
-                Shamirpet, our local production crew and vendor network ensure reliable timelines
-                and competitive venue contracting.
-              </p>
+              <MotionReveal variant="up">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">
+                  Local Infrastructure Mastery
+                </p>
+                <h2 className="mt-2 font-heading text-2xl font-bold text-navy-900 sm:text-3xl">
+                  Serving Hyderabad&apos;s Enterprise &amp; Convention Corridors
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-ink-600">
+                  Whether coordinating multi-track conferences near HICC and HITEX, executive
+                  dinners in Jubilee Hills and Banjara Hills, or corporate offsites around
+                  Shamirpet, our local production crew and vendor network ensure reliable timelines
+                  and competitive venue contracting.
+                </p>
+              </MotionReveal>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {HYDERABAD_CORRIDORS.map((c) => (
-                  <div
-                    key={c.zone}
-                    className="rounded-sm border border-ivory-300 bg-ivory-50 p-5"
-                  >
-                    <Building2 className="h-5 w-5 text-gold-600" aria-hidden="true" />
-                    <h3 className="mt-3 font-heading text-base font-semibold text-navy-900">
-                      {c.zone}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-600">
-                      {c.focus}
-                    </p>
-                  </div>
+                {cms.corridors.map((c, idx) => (
+                  <MotionReveal key={c.name} delay={idx * 0.06} variant="up">
+                    <div className="h-full rounded-2xl border border-ivory-300 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-md">
+                      <Building2 className="h-5 w-5 text-gold-600" aria-hidden="true" />
+                      <h3 className="mt-3 font-heading text-base font-bold text-navy-900">
+                        {c.name}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-600">
+                        {c.description}
+                      </p>
+                    </div>
+                  </MotionReveal>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="rounded-sm border border-ivory-300 bg-ivory-50 p-7">
-                <h2 className="font-heading text-xl font-semibold text-navy-900">
+            <MotionReveal variant="left" delay={0.1} className="lg:col-span-6">
+              <div className="rounded-2xl border border-ivory-300 bg-white p-7 shadow-sm sm:p-8">
+                <h2 className="font-heading text-xl font-bold text-navy-900">
                   Hyderabad Corporate Services
                 </h2>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-5 space-y-3.5">
                   {[
                     "Corporate Annual Days, Award Nights & Jubilee Galas",
                     "HICC & HITEX Conference & Exhibition Stall Fabrication",
@@ -135,28 +132,33 @@ export default function HyderabadPage() {
                   ))}
                 </ul>
 
-                <div className="mt-7 border-t border-ivory-200 pt-5 text-xs text-ink-600">
-                  <strong className="text-navy-900">Head Office:</strong> {COMPANY.address.full}
+                <div className="mt-7 flex items-start gap-2 border-t border-ivory-200 pt-5 text-xs text-ink-600">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
+                  <span>
+                    <strong className="text-navy-900">Head Office:</strong> {COMPANY.address.full}
+                  </span>
                 </div>
               </div>
-            </div>
+            </MotionReveal>
           </div>
         </Container>
       </section>
 
-      <section id="hyd-enquiry" className="border-t border-ivory-300 bg-ivory-50 py-16 sm:py-24">
+      <section id="hyd-enquiry" className="border-t border-ivory-300 bg-white py-16 sm:py-24">
         <Container>
-          <div className="mx-auto max-w-3xl">
-            <div className="mb-8 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
-                Hyderabad Corporate Desk
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold text-navy-900 sm:text-3xl">
-                Request a Proposal for Hyderabad & Telangana
-              </h2>
+          <MotionReveal variant="up">
+            <div className="mx-auto max-w-3xl">
+              <div className="mb-8 text-center">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">
+                  Hyderabad Corporate Desk
+                </p>
+                <h2 className="mt-2 font-heading text-2xl font-bold text-navy-900 sm:text-3xl">
+                  Request a Proposal for Hyderabad &amp; Telangana
+                </h2>
+              </div>
+              <EnquiryForm />
             </div>
-            <EnquiryForm />
-          </div>
+          </MotionReveal>
         </Container>
       </section>
     </>

@@ -81,6 +81,10 @@ export async function GET(request: Request) {
       budget: doc.budget,
       status: doc.status,
       source: doc.source,
+      billingDetails: doc.billingDetails || null,
+      eventOps: doc.eventOps || null,
+      portalApprovalStatus:
+        (doc.portalData as { approvalStatus?: string } | undefined)?.approvalStatus || null,
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
     })),
@@ -106,9 +110,20 @@ export async function POST(request: Request) {
     const body = (await request.json()) as {
       referenceId?: string;
       invoiceNumber?: string;
-      invoiceStatus?: string;
+      invoiceStatus?: "not-billed" | "proforma-sent" | "partially-paid" | "paid" | "overdue";
       amountInr?: number | string;
-      crmStatus?: "new" | "contacted" | "proposal-sent" | "won" | "closed";
+      advanceReceivedInr?: number | string;
+      gstin?: string;
+      crmStatus?:
+        | "new"
+        | "contacted"
+        | "site-visit"
+        | "proposal-sent"
+        | "negotiation"
+        | "won"
+        | "in-execution"
+        | "completed"
+        | "closed";
       notes?: string;
     };
 
@@ -127,10 +142,25 @@ export async function POST(request: Request) {
     }
 
     const doc = found.docs[0];
+    const nowIso = new Date().toISOString();
     const existingNotes =
       (doc.crmDetails as { internalNotes?: string } | undefined)?.internalNotes || "";
-    const syncLine = `[BillBooky Sync ${new Date().toISOString()}] Invoice: ${
-      body.invoiceNumber || "N/A"
+    const existingBilling =
+      (doc.billingDetails as Record<string, unknown> | undefined) || {};
+    const existingLog = Array.isArray(doc.activityLog) ? doc.activityLog : [];
+
+    const quoted =
+      body.amountInr !== undefined
+        ? Number(body.amountInr) || 0
+        : Number(existingBilling.quotedAmountInr || 0);
+    const advance =
+      body.advanceReceivedInr !== undefined
+        ? Number(body.advanceReceivedInr) || 0
+        : Number(existingBilling.advanceReceivedInr || 0);
+    const balanceDueInr = Math.max(0, quoted - advance);
+
+    const syncLine = `[BillBooky Sync ${nowIso}] Invoice: ${
+      body.invoiceNumber || existingBilling.invoiceNumber || "N/A"
     } | Status: ${body.invoiceStatus || "Updated"}${
       body.amountInr ? ` | Amount: ₹${body.amountInr}` : ""
     }${body.notes ? ` | ${body.notes}` : ""}`;
@@ -144,6 +174,26 @@ export async function POST(request: Request) {
           ...(typeof doc.crmDetails === "object" && doc.crmDetails ? doc.crmDetails : {}),
           internalNotes: existingNotes ? `${existingNotes}\n${syncLine}` : syncLine,
         },
+        billingDetails: {
+          ...existingBilling,
+          ...(body.gstin ? { gstin: body.gstin } : {}),
+          ...(body.invoiceNumber ? { invoiceNumber: body.invoiceNumber } : {}),
+          ...(body.invoiceStatus ? { invoiceStatus: body.invoiceStatus } : {}),
+          ...(body.amountInr !== undefined ? { quotedAmountInr: quoted } : {}),
+          ...(body.advanceReceivedInr !== undefined ? { advanceReceivedInr: advance } : {}),
+          balanceDueInr,
+          billbookySyncStatus: "synced",
+          lastSyncedAt: nowIso,
+        },
+        activityLog: [
+          ...existingLog,
+          {
+            type: "billing",
+            summary: syncLine,
+            loggedBy: "BillBooky ERP Sync",
+            loggedAt: nowIso,
+          },
+        ],
       },
     });
 
@@ -151,6 +201,7 @@ export async function POST(request: Request) {
       ok: true,
       referenceId: updated.referenceId,
       status: updated.status,
+      billingDetails: updated.billingDetails,
     });
   } catch {
     return NextResponse.json({ error: "Invalid accounting payload" }, { status: 400 });

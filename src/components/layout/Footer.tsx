@@ -246,12 +246,24 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {COMPANY.legalName}. All Rights Reserved.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link href="/privacy" className="hover:text-gold-400">
               Privacy Policy
             </Link>
             <span>•</span>
             <span>Hyderabad • Pan-India • Asia</span>
+            <span>•</span>
+            <span className="text-ivory-200/80">
+              Developed by{" "}
+              <a
+                href="https://www.dodail.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gold-400 underline-offset-2 hover:underline"
+              >
+                Dodail Solutions
+              </a>
+            </span>
           </div>
         </div>
       </div>

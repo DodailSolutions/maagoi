@@ -29,17 +29,17 @@ export function MaagoiLogo() {
       </div>
       <div style={{ textAlign: "center" }}>
         <div
+          className="maagoi-logo-title"
           style={{
             fontSize: "13px",
             fontWeight: 700,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "#0d2c6e",
           }}
         >
           Maagoi India CMS
         </div>
-        <div style={{ fontSize: "12px", color: "#42526e", marginTop: "2px" }}>
+        <div className="maagoi-logo-sub" style={{ fontSize: "12px", marginTop: "2px" }}>
           Corporate Events, MICE &amp; Content Portal
         </div>
       </div>

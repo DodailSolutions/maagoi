@@ -115,7 +115,7 @@ export const SocialIntegrations: GlobalConfig = {
     {
       name: "accountingIntegration",
       type: "group",
-      label: "BillBooky / Accounting API Integration",
+      label: "BillBooky / Accounting ERP Integration",
       fields: [
         { name: "enabled", type: "checkbox", defaultValue: true },
         {
@@ -127,6 +127,21 @@ export const SocialIntegrations: GlobalConfig = {
             description:
               "Share this Bearer token with BillBooky to authorize GET/POST /api/integrations/accounting.",
           },
+        },
+        {
+          name: "billbookyWebhookUrl",
+          type: "text",
+          label: "BillBooky Outbound Webhook URL",
+          admin: {
+            description:
+              "Optional endpoint in BillBooky to auto-push won deals and signed proposals.",
+          },
+        },
+        {
+          name: "autoPushOnWon",
+          type: "checkbox",
+          label: "Auto-Push to BillBooky When Deal is Won",
+          defaultValue: true,
         },
       ],
     },
