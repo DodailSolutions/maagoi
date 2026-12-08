@@ -13,7 +13,7 @@
     "@payloadcms/db-sqlite": "^3.94.2",
     "@payloadcms/next": "^3.94.2",
     "@payloadcms/richtext-lexical": "^3.94.2",
-    "graphql": "^17.1.0",
+    "graphql": "^16.15.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.87.0",
     "motion": "^14.14.0",
