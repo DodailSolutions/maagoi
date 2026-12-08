@@ -18,7 +18,12 @@ export async function GET(request: Request) {
   }
 
   if (!sessionId) {
-    // Authenticated team members can list active customer handoff sessions
+    // Only authenticated Admin or CRM Manager users can list all customer chat sessions
+    const { user } = await payload.auth({ headers: request.headers });
+    const role = (user as { role?: string } | null)?.role;
+    if (!user || (role !== "admin" && role !== "crm_manager")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const res = await payload.find({
       collection: "chat-sessions",
       sort: "-updatedAt",
@@ -182,6 +187,17 @@ export async function POST(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
+    const payload = await getPayloadClient();
+    if (!payload) {
+      return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
+    }
+
+    const { user } = await payload.auth({ headers: request.headers });
+    const role = (user as { role?: string } | null)?.role;
+    if (!user || (role !== "admin" && role !== "crm_manager")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const body = (await request.json()) as {
       sessionId?: string;
       agentName?: string;
@@ -191,11 +207,6 @@ export async function PATCH(request: Request) {
 
     if (!body.sessionId || !body.text?.trim()) {
       return NextResponse.json({ error: "sessionId and text are required." }, { status: 400 });
-    }
-
-    const payload = await getPayloadClient();
-    if (!payload) {
-      return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
     }
 
     const existing = await payload.find({
